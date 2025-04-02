@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ලක්කම්",
-  description: "A platform to explore local small businesses near tourist attractions.",
+  title: "Lakkam",
+  description:
+    "A platform to explore local small businesses near tourist attractions.",
 };
 
 export default function RootLayout({
