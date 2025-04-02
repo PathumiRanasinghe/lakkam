@@ -3,8 +3,7 @@ name: Run Tests
 on:
   push:
     branches:
-      - main
-      - dev  # Add any other branches you want to test
+      - main 
   pull_request:
     branches:
       - main
@@ -22,9 +21,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20  
-          
+          cache: 'npm'  
+
       - name: Install dependencies
-        run: npm install
+        run: npm ci  
+
+      - name: Run Linter
+        run: npm run lint  
 
       - name: Run tests
-        run: npm test
+        run: npm test 
