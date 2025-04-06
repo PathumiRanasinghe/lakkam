@@ -3,20 +3,31 @@ name: Deploy to Vercel
 on:
   push:
     branches:
-      - main 
+      - main  # Trigger deployment on push to the 'main' branch
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'  
+
+      - name: Install dependencies
+        run: npm install  # Install dependencies for your project
+
       - name: Install Vercel CLI
-        run: npm install -g vercel
+        run: npm install -g vercel  # Install Vercel CLI globally
 
       - name: Pull Vercel Environment Variables
-        run: vercel env pull .env.local --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel env pull .env.local --token=${{ secrets.VERCEL_TOKEN }}  # Pull Vercel environment variables
 
       - name: Deploy to Vercel
-        run: vercel --prod --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel --prod --token=${{ secrets.VERCEL_TOKEN }}  # Deploy to Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}  # Pass token as environment variable
