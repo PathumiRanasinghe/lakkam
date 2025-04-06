@@ -4,14 +4,17 @@ global.mongoose = {
   conn: null,
   promise: null,
 };
-
 export async function dbConnect() {
   try {
     if (global.mongoose && global.mongoose.conn) {
       console.log("Connected from previous");
       return global.mongoose.conn;
     } else {
-      const conString = process.env.MONGO_URL;
+      const conString = process.env.MONGO_URL; // Ensure conString is assigned here
+
+      if (!conString) {
+        throw new Error("MONGO_URL environment variable is not defined");
+      }
 
       const promise = mongoose.connect(conString, {
         autoIndex: true,

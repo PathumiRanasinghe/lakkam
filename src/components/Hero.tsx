@@ -5,7 +5,7 @@ const Hero = () => {
     <div className="relative min-h-screen flex flex-col items-center justify-center bg-cover bg-center bg-no-repeat"
       style={{ backgroundImage: "url('/hero.jpg')" }}
     >
-      <div className="absolute inset-0 bg-black opacity-40 md:opacity-50"></div>
+      <div className="absolute inset-0 bg-black opacity-60 md:opacity-60"></div>
 
       <main className="relative flex flex-col items-center text-center p-4 sm:p-6 md:p-10 rounded-lg w-11/12 md:w-3/4 lg:w-1/2">
         <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl mb-6 font-bold text-white">Lakkam</h1>
