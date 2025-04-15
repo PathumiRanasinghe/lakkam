@@ -10,9 +10,6 @@ export async function GET() {
     // Query the 'destinations' collection
     const destinations = await Destination.find(); // Fetch all destinations
 
-    // Log the fetched destinations for debugging
-    console.log("Fetched Destinations:", destinations);
-
     // Check if any destinations are found
     if (!destinations || destinations.length === 0) {
       console.log("No destinations found.");

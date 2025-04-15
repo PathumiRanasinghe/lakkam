@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="max-w-screen-xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 px-4 md:px-8">
         {/* Left-aligned logo and name */}
         <div className="flex items-center gap-2">
-          <Link href="#" className="flex items-center gap-2 font-semibold">
+          <Link href="/" className="flex items-center gap-2 font-semibold">
             <Image
               src="/favicon.svg"
               alt="Lakkam Logo"
