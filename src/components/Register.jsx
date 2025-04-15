@@ -1,9 +1,13 @@
+"use client";
+
+import { useRouter } from "next/navigation";
 import Button from "./ui/Button";
 
 export default function Register() {
+  const router = useRouter();
+
   return (
     <section className="py-16 md:py-24 lg:py-32 bg-white relative overflow-hidden">
-
       <div className="container px-4 md:px-6">
         <div className="grid gap-10 px-6 md:gap-16 lg:grid-cols-2">
           {/* First Card - Register Business */}
@@ -20,7 +24,11 @@ export default function Register() {
                 Register your business on Lakkam today, connect with travelers, and grow your local presence by being part of a global network.
               </p>
               <div className="flex flex-col gap-3 sm:flex-row pt-2">
-                <Button size="lg" className="btn-primary group">
+                <Button
+                  size="lg"
+                  className="btn-primary group"
+                  onClick={() => router.push("/login")}
+                >
                   Register Your Business
                 </Button>
               </div>
@@ -34,13 +42,18 @@ export default function Register() {
                 <span className="flex h-2 w-2 rounded-full bg-white"></span>
                 <span>Explore Now</span>
               </div>
-              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-heading">Discover Local Businesses</h2>
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-heading">
+                Discover Local Businesses
+              </h2>
               <p className="text-emerald-50 leading-relaxed">
                 Find and explore the best local businesses around your favorite destinations. Whether you're traveling or staying local, Lakkam helps you discover what’s best nearby.
               </p>
               <div className="flex flex-col gap-3 sm:flex-row pt-2">
-                <Button size="lg" className="bg-white text-emerald-600 hover:bg-emerald-50 group">
-                   Start Exploring
+                <Button
+                  size="lg"
+                  className="bg-white text-emerald-600 hover:bg-emerald-50 group"
+                >
+                  Start Exploring
                 </Button>
               </div>
             </div>
