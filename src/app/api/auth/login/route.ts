@@ -31,10 +31,11 @@ export async function POST(req: Request) {
     }
 
     const token = jwt.sign(
-      { userId: user._id },
+      { userId: user._id, firstName: user.firstName}, 
       process.env.JWT_SECRET || "default_secret",
-      { expiresIn: "2h" } 
+      { expiresIn: "2h" }
     );
+    
 
     // If you want to set cookie:
     const response = NextResponse.json(

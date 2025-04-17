@@ -5,6 +5,7 @@ import { FaBars, FaTimes } from "react-icons/fa";
 import Image from "next/image";
 import Button from "./ui/Button";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function NavBar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -39,10 +40,10 @@ export default function NavBar() {
     >
       <nav className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <div className="flex items-center">
+          <Link href="/" className="flex items-center">
             <Image src="/favicon.svg" alt="Lakkam Logo" width={24} height={24} />
             <p className="text-2xl font-bold text-emerald-500 ml-5">Lakkam</p>
-          </div>
+          </Link>
 
           <div className="hidden md:flex items-center space-x-8 text-emerald-500">
             <a href="/explore" className="hover:text-emerald-700 transition-colors">Explore</a>
