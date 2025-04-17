@@ -60,10 +60,8 @@ export default function DashboardLayout({
   ];
   const router = useRouter();
 
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const handleLogout = () => {
     localStorage.removeItem("token");
-    setIsLoggedIn(false);
     router.push("/login");
   };
 

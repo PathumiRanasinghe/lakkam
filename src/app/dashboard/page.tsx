@@ -6,20 +6,21 @@ import useUser from "@/hooks/useUser";
 
 const Dashboard = () => {
   useAuthCheck();
-const user = useUser();
-const userName = user ? user.firstName : "Guest";
-
-console.log("Rendering Dashboard with user:", user); // Check if Dashboard renders
+  const user = useUser();
+  const userName = user ? user.firstName : "Guest";
 
   return (
     <div className="px-4 py-6 sm:px-6 lg:px-8 bg-white min-h-screen">
       {/* Header */}
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-800">Dashboard</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-800">
+            Dashboard
+          </h2>
           <p className="text-sm text-gray-500 mt-1">
-  Welcome back, {userName}! Here's an overview of your businesses.
-</p>
+            Welcome back, {userName}! Here&apos;s an overview of your
+            businesses.
+          </p>
         </div>
         <Link
           href="/dashboard/add-business"
@@ -61,7 +62,14 @@ console.log("Rendering Dashboard with user:", user); // Check if Dashboard rende
   );
 };
 
-const DashboardCard = ({ title, value, subtitle, icon }: any) => (
+interface DashboardCardProps {
+  title: string;
+  value: string;
+  subtitle: string;
+  icon: React.ReactNode;
+}
+
+const DashboardCard = ({ title, value, subtitle, icon }: DashboardCardProps) => (
   <div className="rounded-xl border border-emerald-200 bg-white p-6 shadow-sm hover:shadow-md transition-all">
     <div className="flex items-center justify-between mb-4">
       <h3 className="text-sm font-medium text-gray-600">{title}</h3>
@@ -71,5 +79,6 @@ const DashboardCard = ({ title, value, subtitle, icon }: any) => (
     <p className="text-xs text-gray-500 mt-1">{subtitle}</p>
   </div>
 );
+
 
 export default Dashboard;
