@@ -47,9 +47,9 @@ export default function NavBar() {
 
           <div className="hidden md:flex items-center space-x-8 text-emerald-500">
             <a href="/explore" className="hover:text-emerald-700 transition-colors">Explore</a>
-            <a href="#pricing" className="hover:text-emerald-700 transition-colors">Pricing</a>
-            <a href="#about" className="hover:text-emerald-700 transition-colors">About</a>
-            <a href="#contact" className="hover:text-emerald-700 transition-colors">Contact</a>
+            <a href="/pricing" className="hover:text-emerald-700 transition-colors">Pricing</a>
+            <a href="/about" className="hover:text-emerald-700 transition-colors">About</a>
+            <a href="/contact" className="hover:text-emerald-700 transition-colors">Contact</a>
 
             {isLoggedIn ? (
               <>
@@ -82,10 +82,10 @@ export default function NavBar() {
         {isMenuOpen && (
           <div className="md:hidden mt-4 pb-4">
             <div className="flex flex-col space-y-4 text-emerald-500">
-              <a href="explore" className="hover:text-emerald-700 transition-colors">Explore</a>
-              <a href="#pricing" className="hover:text-emerald-700 transition-colors">Pricing</a>
-              <a href="#about" className="hover:text-emerald-700 transition-colors">About</a>
-              <a href="#contact" className="hover:text-emerald-700 transition-colors">Contact</a>
+              <a href="/explore" className="hover:text-emerald-700 transition-colors">Explore</a>
+              <a href="/pricing" className="hover:text-emerald-700 transition-colors">Pricing</a>
+              <a href="/about" className="hover:text-emerald-700 transition-colors">About</a>
+              <a href="/contact" className="hover:text-emerald-700 transition-colors">Contact</a>
               {isLoggedIn ? (
                 <>
                   <a href="/dashboard" className="hover:text-emerald-700 transition-colors">Dashboard</a>
