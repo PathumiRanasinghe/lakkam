@@ -1,60 +1,50 @@
-'use client';
-import { useRouter } from 'next/navigation';
+"use client";
+import Head from 'next/head';
+import Link from 'next/link';
 
-export default function NotFound() {
-  const router = useRouter();
-
+export default function Custom404() {
   return (
-    <div style={styles.wrapper}>
-      <div style={styles.container}>
-        <div style={styles.number}>404</div>
-        <div style={styles.text}>Page not found</div>
-        <div style={styles.text}>This may not mean anything.</div>
-        <div style={styles.text}>I am probably working on something that has blown up.</div>
-        <button style={styles.button} onClick={() => router.push('/')}>
-          Go back home
-        </button>
+    <>
+      <Head>
+        <title>404 Not Found</title>
+        <link
+          href="https://fonts.googleapis.com/css?family=Raleway:300,700"
+          rel="stylesheet"
+        />
+      </Head>
+
+      <div className="w-full h-screen bg-teal-100 font-raleway relative overflow-hidden">
+        <h1 className="text-white text-center text-4xl font-light mt-10 mb-[-40px] z-10 relative">
+          Simple Pure CSS3 • 404 Error Page
+        </h1>
+
+        <div className="bg-white text-center relative mt-[-60px] shadow-inner z-10 pb-16">
+          {/* Skewed white bar */}
+          <div className="absolute top-[-50px] left-0 w-full h-[100px] bg-white origin-top-left -skew-y-[4deg]"></div>
+
+          {/* 404 Text */}
+          <p className="text-[240px] text-white pt-16 relative z-20 leading-none">
+            404
+            <br />
+            <small className="text-[40px] align-top leading-none">PAGE NOT FOUND</small>
+          </p>
+
+          {/* Back to Home Button */}
+          <div className="relative z-20">
+            <Link
+              href="/"
+              className="inline-block px-6 py-3 bg-teal-400 text-white font-semibold rounded-xl hover:bg-teal-600 transition"
+            >
+              ⬅ Back to Home
+            </Link>
+          </div>
+
+          {/* Animated Circles */}
+          <span className="circle small w-[140px] h-[140px] bg-teal-300 rounded-full absolute z-0 animate-smallmove top-[80px] left-1/2"></span>
+          <span className="circle med w-[200px] h-[200px] bg-teal-400 rounded-full absolute z-0 animate-medmove top-0 left-[10%]"></span>
+          <span className="circle big w-[400px] h-[400px] bg-teal-200 rounded-full absolute z-0 animate-bigmove top-[200px] right-0"></span>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
-
-const styles = {
-  wrapper: {
-    width: '100%',
-    height: '100vh',
-    backgroundImage:
-      'url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/257418/andy-holmes-698828-unsplash.jpg)',
-    backgroundSize: 'cover',
-    backgroundRepeat: 'no-repeat',
-    fontFamily: '"Roboto Mono", "Liberation Mono", Consolas, monospace',
-    color: 'rgba(255, 255, 255, 0.87)',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: '0 1rem',
-  },
-  container: {
-    textAlign: 'center',
-  },
-  number: {
-    fontSize: '4rem',
-    fontWeight: 500,
-    marginBottom: '1rem',
-  },
-  text: {
-    fontWeight: 300,
-    marginBottom: '0.5rem',
-  },
-  button: {
-    marginTop: '1.5rem',
-    padding: '0.75rem 1.5rem',
-    backgroundColor: '#fff',
-    color: '#000',
-    border: 'none',
-    borderRadius: '0.5rem',
-    fontSize: '1rem',
-    cursor: 'pointer',
-    transition: 'background-color 0.3s ease',
-  },
-};
