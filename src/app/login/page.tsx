@@ -47,7 +47,7 @@ export default function LoginPage() {
         <div className="w-full max-w-md bg-white/30 backdrop-blur-md rounded-xl shadow-lg p-8 space-y-8">
           <div className="text-center">
             <h1 className="text-2xl font-bold tracking-tight text-white">Welcome back</h1>
-            <p className="text-m text-gray-200 mt-2">Sign in to your Lakkam account</p>
+            <p className="text-m text-gray-200 mt-2">Sign In to your Lakkam account</p>
           </div>
 
           <form className="space-y-6" onSubmit={handleSubmit}>
